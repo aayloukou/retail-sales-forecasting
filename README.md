@@ -1,5 +1,13 @@
 # Retail Sales Forecasting • Walmart M5
 
+[Comparateur interactif](https://aayloukou.github.io/retail-sales-forecasting/#comparison) · [English summary](https://aayloukou.github.io/retail-sales-forecasting/en.html) · [Calculs exécutés](verification.md)
+
+### Erreur par magasin et catégorie
+
+WAPE sur les 28 jours du test. La somme des erreurs absolues est divisée par les ventes réelles. Un écart négatif indique un gain. Examiner les séries où la référence reste meilleure avant de déployer le modèle. Vérifier les ruptures et délais par article.
+
+Lancer `python3 render.py` depuis la racine pour régénérer les deux pages à partir des résultats enregistrés. Le module `comparison.py` contrôle les agrégats et calcule les écarts avant publication. Le bouton Imprimer / PDF utilise le navigateur.
+
 [Rapport et simulateur en ligne](https://aayloukou.github.io/retail-sales-forecasting/) · [Étude R Markdown](etude.Rmd) · [Application Shiny](app.R)
 
 Comment prévoir quatre semaines de ventes par magasin et catégorie ? Les 30 séries couvrent 10 magasins et 3 familles. Les quantités historiques sont agrégées depuis 30 490 couples article-magasin.

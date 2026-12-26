@@ -87,3 +87,6 @@ s=f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport"
 <footer><p>Axel Loukou • <a href="https://github.com/aayloukou/retail-sales-forecasting">Code R, application Shiny et contrôles</a> • <a href="https://www.kaggle.com/competitions/m5-forecasting-accuracy">Walmart M5</a> • <a href="https://github.com/Nixtla/m5-forecasts">Archive Nixtla</a></p></footer><script>{js}</script></html>"""
 Path('docs').mkdir(exist_ok=True)
 Path('docs/index.html').write_text(s)
+
+from comparison import publish
+publish()
