@@ -8,14 +8,18 @@ print(list(files),flush=True)
 def read(k):return pd.read_csv(z.open(files[k]))
 cal=read('calendar.csv')
 price=read('sell_prices.csv')
+print(cal.columns,cal.head(1),price.columns,flush=True)
+cal=cal.sort_values('date').reset_index(drop=True)
+assert str(cal.date.iloc[0])[:10]=='2011-01-29'
+cal['d']=['d_'+str(i+1) for i in range(len(cal))]
 key=['store_id','item_id']
 assert not price.duplicated(key+['wm_yr_wk']).any() and not cal.d.duplicated().any()
 train=read(next(k for k in files if 'sales_train_evaluation' in k) if 'sales_train_evaluation.csv' in files else next(k for k in files if 'sales_train' in k))
-print(train.shape,flush=True)
+print(train.columns,train.shape,flush=True)
 assert len(train)==30490 and not train.duplicated(key).any()
 train=train.set_index(key)
 for k in files:
-    if 'sales_test' in k:
+    if k=='sales_test_evaluation.csv':
         test=read(k)
         if set(key)<=set(test):
             extra=[i for i in test if i.startswith('d_') and i not in train]
