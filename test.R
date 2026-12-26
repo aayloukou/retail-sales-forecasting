@@ -1,0 +1,10 @@
+source("app.R")
+stopifnot(nrow(f)==840,nrow(b)==840,all(f$forecast>=0),length(unique(f$series))==30)
+testServer(server,{
+ session$setInputs(series=f$series[1],lead=7,extra=3,price=2,stock=0)
+ stopifnot(units()==ceiling(sum(f$forecast[1:10])),!is.null(output$graph))
+ session$setInputs(stock=1e8)
+ stopifnot(units()==0)
+ session$setInputs(stock=0,series=tail(f$series,1),lead=21,extra=7)
+ stopifnot(units()==ceiling(sum(tail(f$forecast,28))))
+})

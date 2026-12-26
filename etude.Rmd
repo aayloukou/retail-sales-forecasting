@@ -1,0 +1,36 @@
+---
+title: "Prévision des ventes Walmart à 28 jours"
+author: "Axel Loukou"
+output: html_document
+---
+
+## Quatre fenêtres pour choisir, une pour tester
+
+Le script recalcule chaque prévision à partir des ventes disponibles à son origine.
+
+```{r}
+source("model.R")
+last <- subset(scores,window==5 & selected)
+stopifnot(nrow(last)==30,all(table(back$series)==28))
+table(last$model)
+sum(last$ae)/sum(last$units)
+```
+
+## Comparer les erreurs en volume et en échelle relative
+
+```{r}
+aggregate(cbind(mae,rmsse,bias)~model,subset(scores,window==5),mean)
+barplot(sort(setNames(last$rmsse,last$series)),las=2,cex.names=.45,col="#2541b2",ylab="RMSSE")
+```
+
+## Exemple de couverture à dix jours
+
+```{r}
+a <- subset(back,series=="CA_1_FOODS")
+z <- subset(future,series=="CA_1_FOODS")
+matplot(cbind(a$actual,a$pred),type="l",lty=1,col=c("#0b1640","#008862"),xlab="Jour",ylab="Ventes")
+legend("topright",c("Réel","Prévu"),lty=1,col=c("#0b1640","#008862"))
+max(0,ceiling(sum(head(z$forecast,10))-5000))
+```
+
+Le stock de 5 000 unités est hypothétique. Une commande opérationnelle exige une analyse par référence et des délais réels.
