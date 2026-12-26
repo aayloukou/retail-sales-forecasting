@@ -1,0 +1,26 @@
+{
+  "source": "https://github.com/Nixtla/m5-forecasts/raw/main/datasets/m5.zip",
+  "sha256": "cc704ba15d6802f8262e6ec7d4c6041e4ad6366a94365e8c84f721e450eed774",
+  "days": 1969,
+  "rows": 30490,
+  "skus": 3049,
+  "zeros": 40713633,
+  "price_rows": 6841121,
+  "units": 68156315,
+  "gross": 195374066.67,
+  "missing": 0,
+  "comparison": [
+    [
+      33546,
+      294856,
+      370913
+    ],
+    [
+      6701452,
+      66947130,
+      66812269
+    ]
+  ],
+  "start": "2011-01-29",
+  "end": "2016-06-19"
+}
