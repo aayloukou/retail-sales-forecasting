@@ -44,7 +44,7 @@ function draw(){
  const line=(arr,offset,color)=>'<polyline stroke="'+color+'" stroke-width="3" fill="none" points="'+arr.map((v,i)=>x(i+offset)+','+y(v)).join(' ')+'"/>';
  el('chart').innerHTML=[0,.5,1].map(k=>'<path d="M65 '+y(peak*k)+' H735" stroke="#d8deee"/><text x="0" y="'+(5+y(peak*k))+'">'+fmt(peak*k)+'</text>').join('')+'<path d="M400 10 V215" stroke="#8995ae" stroke-dasharray="5 5"/>'+line(a,0,'#0b1640')+line(b,0,'#5266ea')+line(c,28,'#008762')+'<text x="130" y="242">Test • 28 jours</text><text x="498" y="242">Projection • 28 jours</text>';
  el('model').textContent=m+' • '+fmt(c.reduce((s,v)=>s+v,0))+' unités prévues sur 28 jours';
- const val=(id,max)=>Math.min(max,Math.max(0,+el(id).value)),h=Math.max(1,Math.floor(val('lead',21)))+Math.floor(val('extra',7)),qty=Math.max(0,Math.ceil(c.slice(0,h).reduce((s,v)=>s+v,0)-val('stock',1e9)));
+ const val=(id,max)=>Math.min(max,Math.max(0,+el(id).value)),h=Math.max(1,Math.floor(val('lead',21)))+Math.floor(val('extra',7)),qty=Math.max(0,Math.ceil(c.slice(0,h).reduce((s,v)=>s+v,0)-val('inventory',1e9)));
  el('order').textContent=fmt(qty)+' unités';el('cost').textContent=(qty*val('price',1e6)).toLocaleString('fr-FR',{style:'currency',currency:'USD'});
  el('period').textContent='Couverture visée sur '+h+' jours';
 }
@@ -60,7 +60,7 @@ s=f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport"
 <p>À gauche, le test du 23 mai au 19 juin 2016 compare les <b>ventes observées</b> aux <b style="color:#5266ea">prévisions en bleu</b>. À droite, la <b style="color:#008762">projection verte</b> du 20 juin au 17 juillet 2016 utilise les ventes disponibles au 19 juin. Aucune vente réelle de cet horizon ne figure dans l’étude.</p>
 <label>Magasin et famille<select id="series">{''.join(f'<option>{k}</option>' for k in keys)}</select></label>
 <h3 id="model"></h3><svg id="chart" role="img" aria-label="Ventes quotidiennes en unités, test et projection" viewBox="0 0 760 260"></svg>
-<section><label>Délai en jours<input id="lead" type="number" min="1" max="21" value="7"></label><label>Jours de sécurité<input id="extra" type="number" min="0" max="7" value="3"></label><label>Stock et encours<input id="stock" type="number" min="0" value="5000"></label><label>Coût unitaire ($)<input id="price" type="number" min="0" step="0.1" value="2"></label></section>
+<section><label>Délai en jours<input id="lead" type="number" min="1" max="21" value="7"></label><label>Jours de sécurité<input id="extra" type="number" min="0" max="7" value="3"></label><label>Stock et encours<input id="inventory" type="number" min="0" value="5000"></label><label>Coût unitaire ($)<input id="price" type="number" min="0" step="0.1" value="2"></label></section>
 <aside id="period"></aside><section><article>Besoin supplémentaire<output id="order"></output></article><article>Budget indicatif<output id="cost"></output></article></section>
 <p>Le calcul additionne les ventes prévues sur le délai et la sécurité, retranche le stock disponible et les livraisons attendues à temps, puis arrondit le solde positif à l’unité supérieure. Les quatre entrées sont hypothétiques. La couverture de sécurité n’assure aucun niveau de service chiffré. Une commande réelle nécessite des stocks, des délais et des coûts par article.</p>
 <h2 id="ventes">02　Quand les magasins vendent-ils le plus ?</h2>
